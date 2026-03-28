@@ -1,0 +1,51 @@
+* {
+    margin : 0px;
+    padding : 0px;
+}
+body {
+    display : flex;
+    justify-content : center;
+    align-items : center;
+    height : 100vh;
+    background-color : beige;
+}
+.container {
+    background-color : white;
+    padding : 2rem;
+    border-radius : 1rem;
+    box-shadow : 0 0 10px rgba(0, 0, 0, 0.1);
+    min-height : 45vh;
+    width : 40vh;
+}
+form {
+    margin: 2rem 0 1rem 0;
+}
+
+form {
+    margin: 2rem 0 1rem 0;
+}
+form select,button,input {
+    width : 100%;
+    border : none;
+    outline : none;
+    border-radius : 0.75rem;
+}
+form input {
+    border : 1px solid lightgray;
+    font-size : 1rem;
+    height : 2rem;
+    padding-left : 0.5rem; 
+}
+form p {
+    font-size : 1.2rem;
+    margin-top: 16px;
+    margin-bottom: 4px;
+}
+form button {
+    background-color :darkslateblue;
+    color : white;
+    font-size : 1rem;
+    height : 2.5rem;
+    cursor : pointer;
+    margin-top: 32px;
+}
