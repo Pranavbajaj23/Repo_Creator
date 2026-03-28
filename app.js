@@ -1,24 +1,50 @@
 let tokenInput = document.querySelector(".token input");
 let repoNameInput = document.querySelector(".name input");
 let descriptionInput = document.querySelector(".description input");
-let btn = document.getElementById("btn");
+let CreateBtn = document.getElementById("Create-btn");
+let SaveBtn = document.getElementById("Save-btn");
 
-let result = document.createElement("div");
-result.classList.add("result");
-document.body.append(result);
+let result = document.getElementById("result");
 result.style.marginTop = "20px";
 result.style.fontSize = "2rem";
 
+let existingToken = localStorage.getItem("github_token");
+if (existingToken) {
+    document.querySelector(".token").style.display = "none";
+}
+
+document.querySelector("form").addEventListener("submit", (e) => {
+    e.preventDefault();
+});
+
+SaveBtn.addEventListener("click", () => {
+    const Token = tokenInput.value;
+    localStorage.setItem("github_token", Token);
+    alert("Token saved successfully!");
+
+    document.querySelector(".token").style.display = "none";
+})
+
 async function createRepo() {
     const repoData = repoNameInput.value;
-    const token = tokenInput.value;
     const description = descriptionInput.value;
+    let token = localStorage.getItem("github_token");
+
+     if (!token) {
+        alert("No token found! Please save token first.");
+        return;
+    }
 
     try {
-        if (repoData === "" || token === "") {
+        if (!repoData || !description) {
             result.innerText = "Please fill in all the fields.";
             return;
         }
+
+        result.innerText = "Creating repository...";
+        result.style.color = "black";
+
+        CreateBtn.disabled = true;
 
         const response = await fetch("https://api.github.com/user/repos", {
             method: "POST", // 🔥 must be uppercase
@@ -32,7 +58,6 @@ async function createRepo() {
                 name: repoData,
                 description: description,
                 private: false,
-                is_template: true
             })
         });
 
@@ -52,6 +77,9 @@ async function createRepo() {
         result.innerText = "An error occurred while creating the repository.";
         result.style.color = "red";
     }
+
+    CreateBtn.disabled = false;
 }
 
-btn.addEventListener("click", createRepo);
+
+CreateBtn.addEventListener("click", createRepo);
